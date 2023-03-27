@@ -12,7 +12,8 @@ create table DEVICE_INFO
     CAMPUS    varchar(15) not null comment '기기가 설치되어있는 캠퍼스(혹은 건물) 정보',
     IO_TYPE   varchar(3)  not null comment '입/출입',
     constraint DEVICE_ID_UNIQUE
-        unique (DEVICE_ID)
+        unique (DEVICE_ID),
+    INDEX CARD_ID_TAG_AT (CARD_ID, TAG_AT);
 )
     comment '세콤 기기 기본정보';
 
