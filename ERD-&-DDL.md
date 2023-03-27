@@ -12,8 +12,7 @@ create table DEVICE_INFO
     CAMPUS    varchar(15) not null comment '기기가 설치되어있는 캠퍼스(혹은 건물) 정보',
     IO_TYPE   varchar(3)  not null comment '입/출입',
     constraint DEVICE_ID_UNIQUE
-        unique (DEVICE_ID),
-    INDEX CARD_ID_TAG_AT (CARD_ID, TAG_AT);
+        unique (DEVICE_ID)
 )
     comment '세콤 기기 기본정보';
 
@@ -31,7 +30,8 @@ create table TAG_LOG
         primary key,
     CARD_ID   varchar(45) not null comment '태그가 발생한 카드의 번호',
     TAG_AT    datetime    not null comment '태그가 발생한 시점',
-    DEVICE_ID int         not null comment '태그가 발생한 기기'
+    DEVICE_ID int         not null comment '태그가 발생한 기기',
+    INDEX CARD_ID_TAG_AT (CARD_ID, TAG_AT)
 )
     comment '카드 태그 기록';
 
